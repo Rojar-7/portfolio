@@ -1,6 +1,7 @@
 export interface NavItem {
   id: string;
   label: string;
+  path: string;
 }
 
 export interface SkillItem {
@@ -47,8 +48,9 @@ export interface CertificationItem {
   issuer: string;
   issuedDate: string;
   credentialIdPlaceholder: string;
-  // PLACEHOLDER_CERT: Replace verificationUrl and certificateImageUrl with your actual NPTEL credential link/image.
   verificationUrl: string;
+  certificatePdfUrl: string;
+  certificateFilename: string;
   isPlaceholder: boolean;
   certificateImageUrl?: string;
 }
@@ -59,17 +61,19 @@ export interface AchievementItem {
   title: string;
   context: string;
   tier: 'gold' | 'silver' | 'bronze';
+  certificatePdfUrl?: string;
+  certificateFilename?: string;
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'achievements', label: 'Achievements' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', label: 'Home', path: '/' },
+  { id: 'about', label: 'About', path: '/about' },
+  { id: 'skills', label: 'Skills', path: '/skills' },
+  { id: 'projects', label: 'Projects', path: '/projects' },
+  { id: 'education', label: 'Education', path: '/education' },
+  { id: 'certifications', label: 'Certifications', path: '/certifications' },
+  { id: 'achievements', label: 'Achievements', path: '/achievements' },
+  { id: 'contact', label: 'Contact', path: '/contact' },
 ];
 
 export const PERSONAL_INFO = {
@@ -81,16 +85,12 @@ export const PERSONAL_INFO = {
   headlineAccent: 'Make an Impact.',
   heroDescription:
     'Aspiring Full Stack Developer passionate about creating responsive, user-friendly web applications. Interested in transforming ideas into practical digital solutions using modern technologies.',
-  // PLACEHOLDER_ASSET: Replace heroImageUrl with your own portrait photo when available (e.g. /assets/profile-photo.jpg).
-  heroImageUrl: '/src/assets/images/hero_developer_workspace_1797507169247.jpg',
-  heroImageAlt: 'Developer workstation setup for Antony Rojar Devasagayam M (profile photo placeholder)',
-  heroImageIsPlaceholder: true,
-  // PLACEHOLDER_RESUME: Replace public/Antony_Rojar_Devasagayam_M_Resume.pdf with your final resume PDF file.
-  resumeUrl: '/Antony_Rojar_Devasagayam_M_Resume.pdf',
-  resumeFilename: 'Antony_Rojar_Devasagayam_M_Resume.pdf',
-  email: 'rojardevasagayam1102005@gmail.com',
-  phoneDisplay: '+91 8124495462',
-  phoneHref: 'tel:+918124495462',
+  heroImageUrl: '/profile.webp',
+  heroImageAlt: 'Antony Rojar Devasagayam M — Full Stack Developer',
+  heroImageIsPlaceholder: false,
+  resumeUrl: '/resume.pdf',
+  resumeFilename: 'resume.pdf',
+  email: 'rojarantony1@gmail.com',
   githubUrl: 'https://github.com/Rojar-7',
   linkedinUrl: 'https://linkedin.com/in/antony-rojar-devasagayam-m-99950a3a3',
   location: 'Tamil Nadu, India',
@@ -135,25 +135,23 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'ecommerce-app',
     indexLabel: '01',
-    title: 'Responsive E-Commerce Web Application',
+    title: 'VOGUE – Fashion E-Commerce Website',
     description:
-      'Developed a dynamic e-commerce web application with product listing, filtering and shopping cart functionality.',
+      'A modern, responsive fashion e-commerce platform featuring product browsing, category filtering, product details, shopping cart, wishlist, and a complete checkout experience. Built with React and LocalStorage.',
     features: [
-      'Product listing and filtering',
-      'Shopping cart functionality',
-      'Reusable React components',
-      'Real-time cart item and total updates',
-      'Responsive desktop, tablet and mobile interface',
+      'Product browsing and category filtering',
+      'Product details and wishlist management',
+      'Shopping cart with real-time item and total updates',
+      'Client-side checkout experience persisted with LocalStorage',
+      'Responsive desktop, tablet, and mobile interface',
     ],
-    technologies: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Responsive Design'],
-    // PLACEHOLDER_ASSET: Replace imageUrl with an actual screenshot of your e-commerce project when ready.
-    imageUrl: '/src/assets/images/project_ecommerce_ui_1797507166808.jpg',
-    imageAlt: 'Preview mockup of the Responsive E-Commerce Web Application interface',
-    // PLACEHOLDER_URL: Update with your actual GitHub repo & Live Demo URLs.
-    githubUrl: 'https://github.com/Rojar-7',
-    githubIsPlaceholder: true,
-    liveDemoUrl: '#project-ecommerce-demo-placeholder',
-    liveDemoIsPlaceholder: true,
+    technologies: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'React Router', 'LocalStorage', 'Vite'],
+    imageUrl: '/vogue-preview.png',
+    imageAlt: 'Preview of the VOGUE – Fashion E-Commerce Website interface',
+    githubUrl: 'https://github.com/Rojar-7/shopping_site',
+    githubIsPlaceholder: false,
+    liveDemoUrl: 'https://shopping-site-ruby-phi.vercel.app/',
+    liveDemoIsPlaceholder: false,
   },
   {
     id: 'hackathon-system',
@@ -161,23 +159,23 @@ export const PROJECTS: ProjectItem[] = [
     title: 'AI-Powered Internal Hackathon Management System',
     collaborationNote: 'Developed collaboratively as part of a team',
     description:
-      'Developed an AI-powered platform to streamline internal hackathon management and participation.',
+      'A centralized hackathon management platform designed to streamline event organization, team registrations, project submissions, evaluations and performance analytics through an intuitive dashboard.',
     features: [
-      'Hackathon management',
-      'Team coordination',
-      'Project idea evaluation',
-      'AI-based idea screening',
-      'Filtering and evaluating project submissions',
+      'Hackathon Management',
+      'Team Registration and Management',
+      'Project Idea Submission',
+      'Simulated AI Idea Screening',
+      'Project Evaluations',
+      'Analytics Dashboard',
     ],
-    technologies: ['React', 'TypeScript', 'Supabase'],
+    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'LocalStorage'],
     // PLACEHOLDER_ASSET: Replace imageUrl with an actual screenshot of your hackathon management platform when ready.
     imageUrl: '/src/assets/images/project_hackathon_platform_1797507170366.jpg',
     imageAlt: 'Preview mockup of the AI-Powered Internal Hackathon Management System dashboard',
-    // PLACEHOLDER_URL: Update with your actual GitHub repo & Live Demo URLs.
-    githubUrl: 'https://github.com/Rojar-7',
-    githubIsPlaceholder: true,
-    liveDemoUrl: '#project-hackathon-demo-placeholder',
-    liveDemoIsPlaceholder: true,
+    githubUrl: 'https://github.com/Rojar-7/hackathon',
+    githubIsPlaceholder: false,
+    liveDemoUrl: 'https://hackathon-nine-ruddy.vercel.app/#dashboard',
+    liveDemoIsPlaceholder: false,
   },
 ];
 
@@ -201,30 +199,33 @@ export const CERTIFICATIONS: CertificationItem[] = [
     title: 'Privacy and Security in Online Social Media',
     issuer: 'NPTEL',
     issuedDate: 'October 2025',
-    credentialIdPlaceholder: 'NPTEL Credential Placeholder',
-    // PLACEHOLDER_CERT: Insert official NPTEL verification link and/or certificate image path.
-    verificationUrl: '#certificate-placeholder-privacy',
-    isPlaceholder: true,
+    credentialIdPlaceholder: 'Roll No: NPTEL25CS117S570600616',
+    verificationUrl: '/privacy-security.pdf',
+    certificatePdfUrl: '/privacy-security.pdf',
+    certificateFilename: 'privacy-security.pdf',
+    isPlaceholder: false,
   },
   {
     id: 'nptel-hci',
     title: 'Human Computer Interaction',
     issuer: 'NPTEL',
     issuedDate: 'April 2026',
-    credentialIdPlaceholder: 'NPTEL Credential Placeholder',
-    // PLACEHOLDER_CERT: Insert official NPTEL verification link and/or certificate image path.
-    verificationUrl: '#certificate-placeholder-hci',
-    isPlaceholder: true,
+    credentialIdPlaceholder: 'Roll No: NPTEL26CS70S267200893',
+    verificationUrl: '/human-computer-interaction.pdf',
+    certificatePdfUrl: '/human-computer-interaction.pdf',
+    certificateFilename: 'human-computer-interaction.pdf',
+    isPlaceholder: false,
   },
   {
     id: 'nptel-iiot',
     title: 'Introduction to Industry 4.0 and Industrial Internet of Things',
     issuer: 'NPTEL',
     issuedDate: 'October 2026',
-    credentialIdPlaceholder: 'NPTEL Credential Placeholder',
-    // PLACEHOLDER_CERT: Insert official NPTEL verification link and/or certificate image path.
-    verificationUrl: '#certificate-placeholder-iiot',
-    isPlaceholder: true,
+    credentialIdPlaceholder: 'Roll No: NPTEL26CS160S266501068',
+    verificationUrl: '/industry-4.0-iot.pdf',
+    certificatePdfUrl: '/industry-4.0-iot.pdf',
+    certificateFilename: 'industry-4.0-iot.pdf',
+    isPlaceholder: false,
   },
 ];
 
@@ -235,6 +236,8 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     title: 'Poster Presentation Competition',
     context: 'Recognized for clear technical communication, visual structure, and presentation delivery.',
     tier: 'gold',
+    certificatePdfUrl: '/poster-presentation.pdf',
+    certificateFilename: 'poster-presentation.pdf',
   },
   {
     id: 'chatbot-creation',
@@ -242,6 +245,8 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     title: 'Chatbot Creation Competition',
     context: 'Awarded for designing an interactive conversational workflow and practical user experience.',
     tier: 'silver',
+    certificatePdfUrl: '/chatbot-competition.pdf',
+    certificateFilename: 'chatbot-competition.pdf',
   },
   {
     id: 'internal-hackathon',
@@ -249,5 +254,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     title: 'Internal Hackathon Competition',
     context: 'Collaborated in a team sprint to architect and demonstrate a working software solution.',
     tier: 'bronze',
+    certificatePdfUrl: '/internal-hackathon.pdf',
+    certificateFilename: 'internal-hackathon.pdf',
   },
 ];

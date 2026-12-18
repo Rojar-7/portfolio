@@ -7,7 +7,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  Phone,
   Send,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -38,7 +37,7 @@ export function Contact() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [preparedSubmission, setPreparedSubmission] = useState<FormValues | null>(null);
-  const [copiedField, setCopiedField] = useState<'email' | 'phone' | 'draft' | null>(null);
+  const [copiedField, setCopiedField] = useState<'email' | 'draft' | null>(null);
 
   const validate = (form: FormValues): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -73,7 +72,7 @@ export function Contact() {
     });
   };
 
-  const handleCopy = async (text: string, field: 'email' | 'phone' | 'draft') => {
+  const handleCopy = async (text: string, field: 'email' | 'draft') => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedField(field);
@@ -91,107 +90,73 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="border-t border-white/[0.06] py-20 sm:py-24">
+    <section id="contact" className="border-t border-slate-200 dark:border-white/[0.06] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-cyan-400">Get In Touch</p>
-            <h2 className="mt-2 text-balance font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <p className="text-xs font-medium text-cyan-700 dark:text-cyan-400">Get In Touch</p>
+            <h2 className="mt-2 text-balance font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
               Have a Project in Mind? Let&apos;s Connect.
             </h2>
-            <p className="mt-3 text-base text-slate-300">
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
               Available for Full Stack Developer internships, collaborative software projects, and entry-level engineering opportunities.
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Direct Contact Details */}
           <Reveal className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A101F]/80 p-6 sm:p-8 backdrop-blur-sm">
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-display text-lg font-semibold text-white">Direct Channels</h3>
-                  <p className="mt-1 text-sm text-slate-400">
-                    Reach out directly via email, phone, or professional profiles.
-                  </p>
-                </div>
+            <div className="space-y-6 rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm dark:border-white/[0.08] dark:bg-[#0A101F]/80 dark:shadow-none sm:p-8">
+              <div>
+                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">Direct Channels</h3>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  Reach out directly via email or professional profiles.
+                </p>
+              </div>
 
-                <div className="space-y-4">
-                  {/* Email */}
-                  <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
-                    <a
-                      href={`mailto:${PERSONAL_INFO.email}`}
-                      className="flex min-w-0 items-center gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
-                    >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-400/25 bg-blue-500/10 text-cyan-300">
-                        <Mail className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-xs text-slate-400">Email</span>
-                        <span className="block truncate text-sm font-medium text-white group-hover:text-cyan-300 transition-colors">
-                          {PERSONAL_INFO.email}
-                        </span>
-                      </span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                      aria-label="Copy email address"
-                    >
-                      {copiedField === 'email' ? (
-                        <Check className="h-4 w-4 text-emerald-400" />
-                      ) : (
-                        <Copy className="h-4 w-4" />
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Phone */}
-                  <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
-                    <a
-                      href={PERSONAL_INFO.phoneHref}
-                      className="flex min-w-0 items-center gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
-                    >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-400/25 bg-blue-500/10 text-cyan-300">
-                        <Phone className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-xs text-slate-400">Phone</span>
-                        <span className="block font-mono text-sm font-medium tabular-nums text-white group-hover:text-cyan-300 transition-colors">
-                          {PERSONAL_INFO.phoneDisplay}
-                        </span>
-                      </span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(PERSONAL_INFO.phoneDisplay, 'phone')}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                      aria-label="Copy phone number"
-                    >
-                      {copiedField === 'phone' ? (
-                        <Check className="h-4 w-4 text-emerald-400" />
-                      ) : (
-                        <Copy className="h-4 w-4" />
-                      )}
-                    </button>
-                  </div>
-                </div>
+              {/* Email */}
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-white/[0.07] dark:bg-white/[0.02]">
+                <a
+                  href={`mailto:${PERSONAL_INFO.email}`}
+                  className="flex min-w-0 items-center gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-600 dark:border-blue-400/25 dark:bg-blue-500/10 dark:text-cyan-300">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">Email</span>
+                    <span className="block truncate text-sm font-medium text-slate-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-cyan-300 transition-colors">
+                      {PERSONAL_INFO.email}
+                    </span>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-white/10 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  aria-label="Copy email address"
+                >
+                  {copiedField === 'email' ? (
+                    <Check className="h-4 w-4 text-emerald-500 dark:text-emerald-400" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                </button>
               </div>
 
               {/* Social Profiles */}
-              <div className="mt-8 border-t border-white/[0.08] pt-6">
-                <p className="text-xs font-medium text-slate-400">Developer Profiles</p>
+              <div className="border-t border-slate-200 pt-6 dark:border-white/[0.08]">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Developer Profiles</p>
                 <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <a
                     href={PERSONAL_INFO.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[44px] items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-blue-400/40 hover:bg-blue-500/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    className="flex min-h-[44px] items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Github className="h-4 w-4 text-slate-300" aria-hidden="true" />
+                      <Github className="h-4 w-4 text-slate-600 dark:text-slate-300" aria-hidden="true" />
                       <span>GitHub</span>
                     </span>
                     <ExternalLink className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
@@ -201,10 +166,10 @@ export function Contact() {
                     href={PERSONAL_INFO.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[44px] items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    className="flex min-h-[44px] items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-cyan-400 hover:bg-cyan-50 hover:text-cyan-800 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:border-cyan-400/40 dark:hover:bg-cyan-500/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Linkedin className="h-4 w-4 text-slate-300" aria-hidden="true" />
+                      <Linkedin className="h-4 w-4 text-slate-600 dark:text-slate-300" aria-hidden="true" />
                       <span>LinkedIn</span>
                     </span>
                     <ExternalLink className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
@@ -216,29 +181,29 @@ export function Contact() {
 
           {/* Contact Form */}
           <Reveal delayMs={90} className="lg:col-span-7">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0A101F]/80 p-6 sm:p-8 backdrop-blur-sm">
+            <div className="rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm dark:border-white/[0.08] dark:bg-[#0A101F]/80 dark:shadow-none sm:p-8">
               {preparedSubmission ? (
                 <div className="space-y-5" role="status" aria-live="polite">
-                  <div className="flex items-start gap-3 rounded-xl border border-cyan-400/30 bg-cyan-500/10 p-4">
-                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" aria-hidden="true" />
+                  <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-cyan-400/30 dark:bg-cyan-500/10">
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-cyan-300" aria-hidden="true" />
                     <div>
-                      <h3 className="font-display text-base font-semibold text-white">
+                      <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
                         Message Draft Ready
                       </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                         Your message has been validated and prepared locally. Because this static portfolio does not connect to an external mail server, use the options below to send it directly via your email app or copy it.
                       </p>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-white/[0.08] bg-[#060B16] p-4 text-sm text-slate-300 space-y-2">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 dark:border-white/[0.08] dark:bg-[#060B16] dark:text-slate-300 space-y-2">
                     <p>
-                      <span className="text-slate-400">From:</span> {preparedSubmission.name} ({preparedSubmission.email})
+                      <span className="text-slate-500 dark:text-slate-400">From:</span> {preparedSubmission.name} ({preparedSubmission.email})
                     </p>
                     <p>
-                      <span className="text-slate-400">Subject:</span> {preparedSubmission.subject}
+                      <span className="text-slate-500 dark:text-slate-400">Subject:</span> {preparedSubmission.subject}
                     </p>
-                    <p className="border-t border-white/[0.07] pt-2 whitespace-pre-wrap text-slate-200">
+                    <p className="border-t border-slate-200 pt-2 whitespace-pre-wrap text-slate-800 dark:border-white/[0.07] dark:text-slate-200">
                       {preparedSubmission.message}
                     </p>
                   </div>
@@ -260,11 +225,11 @@ export function Contact() {
                           'draft'
                         )
                       }
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.08]"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]"
                     >
                       {copiedField === 'draft' ? (
                         <>
-                          <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                          <Check className="h-4 w-4 text-emerald-500 dark:text-emerald-400" aria-hidden="true" />
                           <span>Copied</span>
                         </>
                       ) : (
@@ -281,7 +246,7 @@ export function Contact() {
                         setPreparedSubmission(null);
                         setValues(INITIAL_VALUES);
                       }}
-                      className="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2.5 text-sm font-medium text-slate-400 hover:text-white"
+                      className="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2.5 text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                     >
                       Compose Another
                     </button>
@@ -291,7 +256,7 @@ export function Contact() {
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300">
+                      <label htmlFor="contact-name" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                         Name
                       </label>
                       <input
@@ -307,12 +272,14 @@ export function Contact() {
                         placeholder="Your full name"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                        className={`mt-2 w-full rounded-xl border bg-[#060B16] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
-                          errors.name ? 'border-rose-400/70' : 'border-white/10 focus:border-cyan-400/50'
+                        className={`mt-2 w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 dark:bg-[#060B16] dark:text-white dark:placeholder:text-slate-500 ${
+                          errors.name
+                            ? 'border-rose-400/70'
+                            : 'border-slate-200 focus:border-blue-400 dark:border-white/10 dark:focus:border-cyan-400/50'
                         }`}
                       />
                       {errors.name && (
-                        <p id="contact-name-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300">
+                        <p id="contact-name-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600 dark:text-rose-300">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{errors.name}</span>
                         </p>
@@ -320,7 +287,7 @@ export function Contact() {
                     </div>
 
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-medium text-slate-300">
+                      <label htmlFor="contact-email" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                         Email
                       </label>
                       <input
@@ -336,12 +303,14 @@ export function Contact() {
                         placeholder="you@example.com"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                        className={`mt-2 w-full rounded-xl border bg-[#060B16] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
-                          errors.email ? 'border-rose-400/70' : 'border-white/10 focus:border-cyan-400/50'
+                        className={`mt-2 w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 dark:bg-[#060B16] dark:text-white dark:placeholder:text-slate-500 ${
+                          errors.email
+                            ? 'border-rose-400/70'
+                            : 'border-slate-200 focus:border-blue-400 dark:border-white/10 dark:focus:border-cyan-400/50'
                         }`}
                       />
                       {errors.email && (
-                        <p id="contact-email-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300">
+                        <p id="contact-email-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600 dark:text-rose-300">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{errors.email}</span>
                         </p>
@@ -350,7 +319,7 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-subject" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="contact-subject" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                       Subject
                     </label>
                     <input
@@ -365,12 +334,14 @@ export function Contact() {
                       placeholder="Internship opportunity or project inquiry"
                       aria-invalid={Boolean(errors.subject)}
                       aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-                      className={`mt-2 w-full rounded-xl border bg-[#060B16] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
-                        errors.subject ? 'border-rose-400/70' : 'border-white/10 focus:border-cyan-400/50'
+                      className={`mt-2 w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 dark:bg-[#060B16] dark:text-white dark:placeholder:text-slate-500 ${
+                        errors.subject
+                          ? 'border-rose-400/70'
+                          : 'border-slate-200 focus:border-blue-400 dark:border-white/10 dark:focus:border-cyan-400/50'
                       }`}
                     />
                     {errors.subject && (
-                      <p id="contact-subject-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300">
+                      <p id="contact-subject-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600 dark:text-rose-300">
                         <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.subject}</span>
                       </p>
@@ -378,7 +349,7 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="contact-message" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                       Message
                     </label>
                     <textarea
@@ -393,12 +364,14 @@ export function Contact() {
                       placeholder="Tell me about the role, team, or project details..."
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                      className={`mt-2 w-full rounded-xl border bg-[#060B16] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
-                        errors.message ? 'border-rose-400/70' : 'border-white/10 focus:border-cyan-400/50'
+                      className={`mt-2 w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 dark:bg-[#060B16] dark:text-white dark:placeholder:text-slate-500 ${
+                        errors.message
+                          ? 'border-rose-400/70'
+                          : 'border-slate-200 focus:border-blue-400 dark:border-white/10 dark:focus:border-cyan-400/50'
                       }`}
                     />
                     {errors.message && (
-                      <p id="contact-message-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300">
+                      <p id="contact-message-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600 dark:text-rose-300">
                         <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.message}</span>
                       </p>
@@ -406,7 +379,7 @@ export function Contact() {
                   </div>
 
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Prepares a ready-to-send email draft without needing a backend server.
                     </p>
                     <button
