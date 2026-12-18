@@ -43,15 +43,15 @@ export function Projects() {
   };
 
   return (
-    <section id="projects" className="border-t border-white/[0.06] py-20 sm:py-24">
+    <section id="projects" className="border-t border-slate-200 dark:border-white/[0.06] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-cyan-400">Selected Work</p>
-            <h2 className="mt-2 text-balance font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <p className="text-xs font-medium text-cyan-700 dark:text-cyan-400">Selected Work</p>
+            <h2 className="mt-2 text-balance font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
               Featured Projects
             </h2>
-            <p className="mt-3 text-base text-slate-300">
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
               Practical full-stack and frontend applications built with reusable architecture and responsive user experiences.
             </p>
           </div>
@@ -60,11 +60,11 @@ export function Projects() {
         <div className="mt-12 space-y-10">
           {PROJECTS.map((project, index) => (
             <Reveal key={project.id} delayMs={index * 90}>
-              <article className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0A101F]/80 backdrop-blur-sm transition-colors duration-200 hover:border-blue-400/30">
+              <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-sm backdrop-blur-sm transition-colors duration-200 hover:border-blue-300 dark:border-white/[0.08] dark:bg-[#0A101F]/80 dark:shadow-none dark:hover:border-blue-400/30">
                 <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
                   {/* Project Visual Preview */}
                   <div
-                    className={`relative overflow-hidden bg-[#060B16] lg:col-span-6 ${
+                    className={`relative overflow-hidden bg-slate-100 dark:bg-[#060B16] lg:col-span-6 ${
                       index % 2 === 1 ? 'lg:order-2' : ''
                     }`}
                   >
@@ -80,7 +80,7 @@ export function Projects() {
                           alt={project.imageAlt}
                           referrerPolicy="no-referrer"
                           onError={() => setFailedImages((prev) => ({ ...prev, [project.id]: true }))}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040711]/75 via-transparent to-transparent opacity-80" />
                         <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#040711]/80 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition-colors group-hover:border-cyan-400/40 group-hover:text-white">
@@ -104,14 +104,14 @@ export function Projects() {
                     }`}
                   >
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                        <span className="font-mono font-medium tabular-nums text-cyan-300">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                        <span className="font-mono font-medium tabular-nums text-blue-600 dark:text-cyan-300">
                           Project {project.indexLabel}
                         </span>
                         {project.collaborationNote && (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="inline-flex items-center gap-1.5 text-blue-300">
+                            <span className="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-300">
                               <Users className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>{project.collaborationNote}</span>
                             </span>
@@ -119,21 +119,21 @@ export function Projects() {
                         )}
                       </div>
 
-                      <h3 className="mt-3 text-balance font-display text-2xl font-bold tracking-tight text-white">
+                      <h3 className="mt-3 text-balance font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                         {project.title}
                       </h3>
 
-                      <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+                      <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
                         {project.description}
                       </p>
 
                       {/* Key Features */}
                       <div className="mt-5">
-                        <p className="text-xs font-semibold text-slate-200">Key Features</p>
+                        <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">Key Features</p>
                         <ul className="mt-2.5 space-y-2">
                           {project.features.map((feature) => (
-                            <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-300">
-                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
+                            <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-cyan-400" aria-hidden="true" />
                               <span>{feature}</span>
                             </li>
                           ))}
@@ -142,14 +142,14 @@ export function Projects() {
                     </div>
 
                     {/* Technologies & Action Links */}
-                    <div className="mt-7 border-t border-white/[0.08] pt-5">
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-300">
-                        <span className="text-slate-400">Stack:</span>
+                    <div className="mt-7 border-t border-slate-200 pt-5 dark:border-white/[0.08]">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+                        <span className="text-slate-500 dark:text-slate-400">Stack:</span>
                         {project.technologies.map((tech, techIdx) => (
                           <span key={tech} className="inline-flex items-center gap-2.5">
-                            <span className="text-slate-100">{tech}</span>
+                            <span className="text-slate-900 dark:text-slate-100">{tech}</span>
                             {techIdx < project.technologies.length - 1 && (
-                              <span className="text-slate-600" aria-hidden="true">
+                              <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">
                                 ·
                               </span>
                             )}
@@ -171,9 +171,9 @@ export function Projects() {
                               project.githubIsPlaceholder
                             )
                           }
-                          className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-slate-100 whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-blue-400/45 hover:bg-blue-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                          className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-800 whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-blue-300 hover:bg-blue-50 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-100 dark:hover:border-blue-400/45 dark:hover:bg-blue-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                         >
-                          <Github className="h-4 w-4 text-slate-300" aria-hidden="true" />
+                          <Github className="h-4 w-4 text-slate-600 dark:text-slate-300" aria-hidden="true" />
                           <span>GitHub</span>
                         </a>
 
@@ -211,30 +211,30 @@ export function Projects() {
           role="dialog"
           aria-modal="true"
           aria-label={`${lightboxProject.title} visual preview`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/65 dark:bg-black/85 p-4 backdrop-blur-md"
           onClick={() => setLightboxProject(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#080E1C]"
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-white/15 dark:bg-[#080E1C]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-white/10">
               <div>
-                <p className="font-display text-sm font-semibold text-white">{lightboxProject.title}</p>
-                <p className="text-xs text-slate-400">
+                <p className="font-display text-sm font-semibold text-slate-900 dark:text-white">{lightboxProject.title}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {lightboxProject.technologies.join(' · ')}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setLightboxProject(null)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 aria-label="Close preview"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="aspect-video w-full bg-[#040711]">
+            <div className="aspect-video w-full bg-slate-100 dark:bg-[#040711]">
               <img
                 src={lightboxProject.imageUrl}
                 alt={lightboxProject.imageAlt}
